@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="author" content="">
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="c.css">
+        <script>
+            let currentSymbol = "X";
+            let trisMatrix = [
+                [null, null, null],
+                [null, null, null],
+                [null, null, null]
+            ];
+            let isGameOver = false;
+
+            function setSymbol(i, j) {
+                if(isGameOver) return;
+  
+                let cellId = 'cell-' + i + '-' + j;
+                
+
+                let clickedCell = document.getElementById(cellId);
+                
+
+                clickedCell.innerHTML = currentSymbol;
+
+                trisMatrix[i][j] = currentSymbol;
+  
+                clickedCell.disabled = true;
+
+                check();
+
+                if(hasEmptyCells() == false && isGameOver == false) {
+                    isGameOver = true;
+                    alert("Pareggio!");
+                }
+
+                if (isGameOver === false) {
+                    if (currentSymbol === "X") {
+                        currentSymbol = "O";
+                    } else {
+                        currentSymbol = "X";
+                    }
+                }
+                
+                document.getElementById("turno").innerHTML ="è il turno di: " + currentSymbol;                
+            }
+
+            function hasEmptyCells() {
+                for(let i = 0; i < 3; i++) {
+                    for(let j = 0; j < 3; j++) {
+                        if(trisMatrix[i][j] == null) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+
+            function check() {
+
+                let cond1 = currentSymbol === trisMatrix[0][0] && trisMatrix[0][0] === trisMatrix[0][1] && trisMatrix[0][1] === trisMatrix[0][2];
+
+                let cond2 = currentSymbol === trisMatrix[1][0] && trisMatrix[1][0] === trisMatrix[1][1] && trisMatrix[1][1] === trisMatrix[1][2];
+ 
+                let cond3 = currentSymbol === trisMatrix[2][0] && trisMatrix[2][0] === trisMatrix[2][1] && trisMatrix[2][1] === trisMatrix[2][2];
+                
+
+                let cond4 = currentSymbol === trisMatrix[0][0] && trisMatrix[0][0] === trisMatrix[1][0] && trisMatrix[1][0] === trisMatrix[2][0];
+
+                let cond5 = currentSymbol === trisMatrix[0][1] && trisMatrix[0][1] === trisMatrix[1][1] && trisMatrix[1][1] === trisMatrix[2][1];
+
+                let cond6 = currentSymbol === trisMatrix[0][2] && trisMatrix[0][2] === trisMatrix[1][2] && trisMatrix[1][2] === trisMatrix[2][2];
+
+                let cond7 = currentSymbol === trisMatrix[0][0] && trisMatrix[0][0] === trisMatrix[1][1] && trisMatrix[1][1] === trisMatrix[2][2];
+           
+                let cond8 = currentSymbol === trisMatrix[0][2] && trisMatrix[0][2] === trisMatrix[1][1] && trisMatrix[1][1] === trisMatrix[2][0];
+
+                if(cond1 || cond2 || cond3 || cond4 || cond5 || cond6 || cond7 || cond8) {
+                    alert(currentSymbol + ' vince!');
+                    isGameOver = true;
+                }
+
+            }
+            function resetGame(){
+                trisMatrix = [
+                [null, null, null],
+                [null, null, null],
+                [null, null, null]
+            ];
+                currentSymbol = "X";
+                isGameOver=false;
+                for(let i = 0; i < 3; i++) {
+                    for(let j = 0; j < 3; j++) {
+                        let cell=document.getElementById("cell-"+i+"-"+j);
+                        cell.innerHTML="";
+                        cell.disabled = false; 
+                    }
+               }
+            }   
+        </script>
+    </head>
+    <body>
+        <header>
+            <p><a href="home.html">home</a></p>
+            <p><a href="tris.html">tris</a></p>
+            <p><a href="storia.html">storia di tris </a></p>
+            <h1>QUIZ</h1>
+            <h2>benvenuto su questa pagina potrai giocare a tris</h2>
+            <img src="OXO_emulated_02.webp">
+        </header>
+        <div class="container">
+            <div class="square">
+                <div class="row">
+                    <button id="cell-0-0" class="cell" onclick="setSymbol(0, 0)"></button>
+                    <button id="cell-0-1" class="cell" onclick="setSymbol(0, 1)"></button>
+                    <button id="cell-0-2" class="cell" onclick="setSymbol(0, 2)"></button>
+                </div>
+                <div class="row">
+                    <button id="cell-1-0" class="cell" onclick="setSymbol(1, 0)"></button>
+                    <button id="cell-1-1" class="cell" onclick="setSymbol(1, 1)"></button>
+                    <button id="cell-1-2" class="cell" onclick="setSymbol(1, 2)"></button>
+                </div>
+                <div class="row">
+                    <button id="cell-2-0" class="cell" onclick="setSymbol(2, 0)"></button>
+                    <button id="cell-2-1" class="cell" onclick="setSymbol(2, 1)"></button>
+                    <button id="cell-2-2" class="cell" onclick="setSymbol(2, 2)"></button>
+                </div>
+            </div>
+        </div>
+        <h2 id="turno">Turno: X</h2>
+        <button id="a" onclick="resetGame()"><h3>ripeti la partita</h3></button>
+        <footer>
+            <p>realizzato da Martino Caccialupi - martino.caccialupi@salesiani.novara.it</p>
+        </footer>
+    </body>
+</html>

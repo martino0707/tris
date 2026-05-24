@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="c.css">
+        <script>
+           let currentQuestion = 0;
+           let score = 0;
+           let questions =document.getElementsByClassName("question");
+           function startQuiz(){
+                document.getElementById("start").hidden =true;
+                document.getElementById("quiz").hidden =false;
+                questions[0].hidden =false;
+                document.getElementById("nextButton").hidden =true;
+            }
+            function checkAnswer(){
+                let correct =document.getElementById("correct" + (currentQuestion + 1));
+                if(correct.checked){
+                    score++;
+                    document.getElementById("feedback").innerHTML ="Risposta corretta!";
+                }
+                else{
+                    document.getElementById("feedback").innerHTML ="Risposta sbagliata!";
+                }
+                document.getElementById("nextButton").hidden =false;
+            }
+            function nextQuestion(){
+                questions[currentQuestion].hidden =true;
+                currentQuestion++;
+                if(currentQuestion < 10){
+                    questions[currentQuestion].hidden =false;
+                    document.getElementById("progress").innerHTML ="Domanda " + (currentQuestion + 1) + " di 10";
+                    document.getElementById("feedback").innerHTML ="";
+                    document.getElementById("nextButton").hidden =true;
+                }
+                else{
+                    document.getElementById("quiz").hidden =true;
+                    document.getElementById("result").hidden =false;
+                    document.getElementById("finalScore").innerHTML ="Hai risposto correttamente a " +score +" domande su 10";
+                }
+            }
+            function restartQuiz(){
+                currentQuestion = 0;
+                score = 0;
+                document.getElementById("result").hidden =true;
+                document.getElementById("start").hidden =false;
+                document.getElementById("quiz").hidden =true;
+                for(let i = 0; i < 10; i++){
+                    questions[i].hidden =true;
+                }
+                document.getElementById("feedback").innerHTML ="";
+                document.getElementById("nextButton").hidden =true;
+            }
+        </script>
+    </head>
+
+    <body>
+        <header id="e">
+                <p><a href="home.html">home</a></p>
+                <p><a href="tris.html">tris</a></p>
+                <p><a href="storia.html">storia di tris </a></p>
+                <h1>QUIZ</h1>
+                <h2>Benvenuto su questa pagina potrai imparare alcune informazioni sull'utilizzo del gaming e del gioco d'azzardo</h2>
+                <img src="slot.webp">
+                <img id="w"src="gaming.webp">
+        </header>
+        <h1>
+            Quiz Gaming e Gioco d'Azzardo
+        </h1>
+        <div id="start">
+            <button id="g"onclick="startQuiz()">
+                Inizia Quiz
+            </button>
+        </div>
+        <div id="quiz" hidden>
+            <h2 id="progress">
+                Domanda 1 di 10
+            </h2>
+            <div class="question" hidden>
+                <h3>
+                    QUAL È IL PRINCIPALE MECCANISMO USATO DALLE LOOT BOX?
+                </h3>
+                <input type="radio" name="d1">MULTIPLAYER ONLINE<br>
+            <input type="radio" name="d1">GRAFICA REALISTICA<br>
+            <input type="radio" name="d1" id="correct1"> RICOMPENSE CASUALI E IMPREVEDIBILI<br>
+            <input type="radio" name="d1">SALVATAGGIO AUTOMATICO<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+                COSA SIGNIFICA RTP NEL GIOCO D'AZZARDO?
+            </h3>
+           <input type="radio" name="d2">  RITORNO TOTALE PUBBLICO<br>
+            <input type="radio" name="d2" id="correct2">RETURN TO PLAYER<br>
+            <input type="radio" name="d2">RATA TOTALE DELLE PUNTATE<br>
+            <input type="radio" name="d2">RISCHIO TECNICO PRIVATO<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+                COS'È IL GAMING DISORDER?
+            </h3>
+            <input type="radio" name="d3">UNA MALATTIA DEI COMPUTER<br>
+            <input type="radio"
+            name="d3"
+            id="correct3">UN COMPORTAMENTO DI GIOCO ECCESSIVO<br>
+            <input type="radio" name="d3">UN TIPO DI VIDEOGIOCO<br>
+            <input type="radio" name="d3">UN PROBLEMA INTERNET<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+                COSA SIGNIFICA FOMO?
+            </h3>
+            <input type="radio" name="d4">FEAR OF MOBILE ONLINE<br>
+            <input type="radio" name="d4">FAST ONLINE MODE OPTION<br>
+            <input type="radio" name="d4" id="correct4">FEAR OF MISSING OUT<br>
+            <input type="radio" name="d4">FULL OPTION MULTIPLAYER ONLINE<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+                CHI REGOLA IL GIOCO D'AZZARDO IN ITALIA?
+            </h3>
+            <input type="radio" name="d5">LA FIFA<br>
+            <input type="radio" name="d5">L'ONU<br>
+            <input type="radio" name="d5" id="correct5">AGENZIA DELLE DOGANE E DEI MONOPOLI<br>
+            <input type="radio" name="d5"> LA NASA<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+                COSA SONO GLI ESPORT?
+            </h3>
+            <input type="radio" name="d6">SPORT ACQUATICI<br>
+            <input type="radio" name="d6" id="correct6"> COMPETIZIONI DI VIDEOGIOCHI<br>
+            <input type="radio" name="d6">GIOCHI DA TAVOLO<br>
+            <input type="radio" name="d6"> TIPI DI CONSOLE<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+            QUAL È UNA CARATTERISTICADEI GIOCHI FREE TO PLAY?
+            </h3>
+            <input type="radio" name="d7">SI GIOCANO SOLO OFFLINE<br>
+            <input type="radio" name="d11">SONO VIETATI AI MINORI<br>
+            <input type="radio" name="d7" id="correct7">SONO GRATUITI MA POSSONO CONTENERE ACQUISTI INTERNI<br>
+            <input type="radio" name="d7">NON HANNO CONNESSIONE INTERNET<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+                PERCHÉ IL GIOCO D'AZZARDO FAVORISCE IL BANCO?
+            </h3>
+            <input type="radio" name="d8">  IL BANCO È PIÙ FORTUNATO<br>
+            <input type="radio" name="d8"> I GIOCATORI SONO DISTRATTI<br>
+            <input type="radio" name="d8" id="correct8" >IL VALORE ATTESO È NEGATIVO<br>
+            <input type="radio" name="d8">I DADI SONO TRUCCATI<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+                QUAL È UNA POSSIBILE CONSEGUENZA DEL GAP?
+            </h3>
+            <input type="radio" name="d9">MIGLIORARE A SCUOLA<br>
+            <input type="radio" name="d9">AVERE PIÙ TEMPO LIBERO<br>
+            <input type="radio" name="d9" id="correct9"> DEBITI E ISOLAMENTO SOCIALE<br>
+            <input type="radio" name="d9">DIVENTARE PROFESSIONISTA<br>
+        </div>
+        <div class="question" hidden>
+            <h3>
+                QUAL È L'ATTEGGIAMENTO PIÙ RESPONSABILE?
+            </h3>
+            <input type="radio" name="d10">GIOCARE PER RECUPERARE LE PERDITE<br>
+            <input type="radio" name="d10">SPENDERE TUTTO<br>
+            <input type="radio" name="d10">GIOCARE OGNI GIORNO<br>
+            <input type="radio" name="d10" id="correct10">CONOSCERE I RISCHI<br>
+        </div>
+        <br>
+        <button id="d"onclick="checkAnswer()">
+            Controlla risposta
+        </button>
+        <button id="nextButton" onclick="nextQuestion()" hidden>Domanda successiva</button>
+        <p id="feedback"></p>
+        </div>
+        <div id="result" hidden>
+        <h1>
+            Quiz finito
+        </h1>
+        <p id="finalScore"></p>
+        <button onclick="restartQuiz()">
+            Rifai il quiz
+        </button>
+        </div>
+        <footer>
+            <p>realizzato da Martino Caccialupi - martino.caccialupi@salesiani.novara.it</p>
+        </footer>
+    </body>
+</html>
